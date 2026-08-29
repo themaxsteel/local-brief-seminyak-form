@@ -41,13 +41,11 @@
   .logistics { display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.3px; color: rgba(244,239,226,0.85); }
 
   /* Logo lockup */
-  .logo { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
-  .logo-mark { position: relative; width: 42px; height: 42px; flex: 0 0 auto; }
-  .logo-mark::before, .logo-mark::after { content: ""; position: absolute; }
-  .logo-mark::before { left: 0; top: 0; width: 21px; height: 42px; background: var(--cream); border-radius: 42px 0 0 42px; }
-  .logo-mark::after { right: 0; bottom: 0; width: 21px; height: 21px; background: #A81D24; border-radius: 0 0 21px 0; }
-  .logo-word { font-size: 26px; font-weight: 600; line-height: 0.95; }
-  .logo-word .disguise { color: var(--red); }
+  /* logo.webp carries its own transparency — the supplied PNG sat on solid
+     black, which would have shown as a box against the page and the photo. */
+  .logo { flex: 0 0 auto; display: block; width: clamp(148px, 15vw, 208px); height: auto; }
+  /* On the thank-you view the logo sits over the photo, so it gets a shadow. */
+  .logo--on-photo { filter: drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
 
   /* Photo + form */
   .body { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px); }
@@ -170,18 +168,12 @@
           </div>
         </div>
       </div>
-      <div class="logo">
-        <div class="logo-mark"></div>
-        <div class="logo-word">
-          <div>Strategist</div>
-          <div>in <span class="disguise">Disguise.</span></div>
-        </div>
-      </div>
+      <img class="logo" src="logo.webp" width="700" height="351" alt="Strategist in Disguise">
     </div>
 
     <div class="body">
       <div class="hero">
-        <img src="venue-hero.webp" width="575" height="575" alt="White Penny Seminyak, the venue" fetchpriority="high">
+        <img src="venue-hero.webp" width="900" height="900" alt="The venue on the evening of the briefing" fetchpriority="high">
       </div>
 
       <form id="regForm" novalidate>
@@ -257,13 +249,7 @@
         <div class="head display">Thank you for your submission!</div>
         <div class="sub display">50 complimentary curated operator seats. Submission does not guarantee attendance. Confirmed guests will receive a separate confirmation.</div>
       </div>
-      <div class="logo">
-        <div class="logo-mark"></div>
-        <div class="logo-word">
-          <div>Strategist</div>
-          <div>in <span class="disguise">Disguise.</span></div>
-        </div>
-      </div>
+      <img class="logo logo--on-photo" src="logo.webp" width="700" height="351" alt="Strategist in Disguise">
     </div>
     <div class="thanks-foot">
       <span class="display">www.strategistindisguise.com</span>
