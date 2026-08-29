@@ -15,6 +15,8 @@ Apps Script harus sudah ada di `dist/config.js` sebelum file-filenya naik.
 | `dist/venue-hero.webp` | Foto lingkaran di halaman form. |
 | `dist/venue-bg.webp` | Foto latar halaman thank-you. |
 | `apps-script/Code.gs` | Kode yang dipasang di Google Apps Script. Tidak diupload ke Hostinger. |
+| `scripts/gen-config.js` | Membuat `dist/config.js` dari Environment Variable. Hanya dipakai Vercel. |
+| `vercel.json`, `package.json` | Setelan build Vercel. Diabaikan kalau hosting di Hostinger. |
 | `Local Brief Seminyak Form.dc.html` | File desain asli. Simpan, jangan diupload — ini sumber kalau mau ubah tampilan. |
 
 ---
@@ -96,6 +98,40 @@ salin `config.example.js` menjadi `config.js`, lalu isi URL-nya.
 
 ---
 
+## Alternatif — deploy ke Vercel
+
+Vercel deploy langsung dari GitHub, jadi caranya berbeda dari Hostinger dalam
+dua hal.
+
+**Pertama: akar situs.** Halaman ada di dalam `dist/`, sementara Vercel secara
+default menyajikan akar repo — itu sebabnya `/` sempat 404. `vercel.json` sudah
+mengarahkan `outputDirectory` ke `dist`, jadi `dist/` menjadi akar situs dan
+`/` langsung membuka form.
+
+**Kedua: `config.js`.** File itu ada di `.gitignore`, jadi tidak ikut ke GitHub
+dan tidak akan pernah sampai ke Vercel. Di sini file itu dibuat saat build oleh
+`scripts/gen-config.js`, dari Environment Variable.
+
+Yang perlu Anda lakukan sekali di dashboard Vercel:
+
+1. Buka project → **Settings → Environment Variables**
+2. Tambah variabel:
+   - **Name:** `APPS_SCRIPT_URL`
+   - **Value:** URL Web App Anda yang berakhiran `/exec`
+   - **Environments:** centang semua (Production, Preview, Development)
+3. **Save**, lalu **Deployments → ⋯ → Redeploy** pada deployment terakhir.
+   Environment Variable baru tidak berlaku surut ke build yang sudah jadi.
+
+Kalau variabelnya belum diisi, **build-nya sengaja gagal** dengan pesan
+`APPS_SCRIPT_URL is not set`. Ini disengaja: lebih baik deploy-nya berhenti
+daripada situsnya terbit dengan form yang diam-diam tidak bisa mengirim.
+
+Beralih ke Hostinger nanti tidak membatalkan apa pun di sini — `vercel.json`,
+`package.json`, dan `scripts/` cukup diabaikan, dan `dist/config.js` dibuat
+manual seperti di Langkah 3.
+
+---
+
 ## Langkah 4 — Tes sebelum disebar
 
 1. Buka domain Anda, isi form dengan data uji, submit.
@@ -109,8 +145,9 @@ salin `config.example.js` menjadi `config.js`, lalu isi URL-nya.
 4. Hapus baris uji dari Spreadsheet sebelum form disebar ke publik.
 
 Kalau submit gagal dan muncul *"Could not reach the server"*, hampir selalu satu
-dari dua ini: URL `ENDPOINT` salah tempel, atau **Who has access** belum
-disetel ke `Anyone`.
+dari tiga ini: `config.js` belum terupload (atau `APPS_SCRIPT_URL` belum
+diisi di Vercel), URL-nya salah tempel, atau **Who has access** belum disetel
+ke `Anyone`.
 
 ---
 
@@ -139,7 +176,8 @@ Yang perlu Anda tahu jujurnya:
   duplikat dan cap global.
 - **URL endpoint terlihat** di source halaman — konsekuensi yang melekat pada
   cara ini. Kalau suatu saat kena spam: buat deployment baru di Apps Script
-  (URL-nya berubah), tempel URL baru ke `index.html`, upload ulang.
+  (URL-nya berubah), perbarui `dist/config.js` di Hostinger atau
+  `APPS_SCRIPT_URL` di Vercel, lalu deploy ulang.
 - **Foto venue resolusinya 575×719.** Cukup untuk lingkaran di form, tapi untuk
   latar halaman thank-you di layar lebar harus di-upscale dan akan terlihat agak
   lunak. Kalau ada versi resolusi lebih tinggi, ganti kedua file `.webp`-nya.

@@ -1,0 +1,9 @@
+{
+  "name": "local-brief-seminyak-form",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Registration page for The Local Brief: Seminyak",
+  "scripts": {
+    "build": "node scripts/gen-config.js"
+  }
+}
