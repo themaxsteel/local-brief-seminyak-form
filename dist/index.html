@@ -29,7 +29,10 @@
   .display { font-family: Anton, 'Arial Narrow', Impact, sans-serif; text-transform: uppercase; }
   [hidden] { display: none !important; }
 
-  .page { min-height: 100vh; padding: clamp(20px, 3.5vw, 56px); }
+  /* svh = the small viewport height: the screen with the mobile browser's
+     address bar showing. Plain vh assumes the collapsed bar, so it overflows
+     by the bar's height until the user scrolls. vh first as the fallback. */
+  .page { min-height: 100vh; min-height: 100svh; padding: clamp(20px, 3.5vw, 56px); }
 
   /* Masthead */
   .masthead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px; }
@@ -44,8 +47,13 @@
   /* logo.webp carries its own transparency — the supplied PNG sat on solid
      black, which would have shown as a box against the page and the photo. */
   .logo { flex: 0 0 auto; display: block; width: clamp(148px, 15vw, 208px); height: auto; }
-  /* On the thank-you view the logo sits over the photo, so it gets a shadow. */
-  .logo--on-photo { filter: drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
+  /* On the thank-you view the logo sits over the photo. Two stacked shadows:
+     a tight dark halo that lifts the dark-red "in Disguise." off the sky,
+     plus a softer one for depth. drop-shadow follows the alpha outline, so
+     it hugs the glyphs instead of boxing the image. */
+  .logo--on-photo {
+    filter: drop-shadow(0 0 6px rgba(0,0,0,.9)) drop-shadow(0 2px 14px rgba(0,0,0,.65));
+  }
 
   /* Photo + form */
   .body { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px); }
@@ -115,7 +123,9 @@
 
   /* Thank-you view */
   .thanks {
-    position: relative; min-height: calc(100vh - clamp(40px, 7vw, 112px));
+    position: relative;
+    min-height: calc(100vh - clamp(40px, 7vw, 112px));
+    min-height: calc(100svh - clamp(40px, 7vw, 112px));
     display: flex; flex-direction: column; align-items: center;
     overflow: hidden; border-radius: 8px;
     background-image: url("venue-bg.webp");
@@ -144,9 +154,52 @@
   .thanks-foot span { font-size: 15px; letter-spacing: .5px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 
   @media (max-width: 700px) {
+    .page { padding: 18px 16px 34px; }
+
+    /* Stack the masthead and lift the logo above the headline. Left to wrap
+       on its own it landed in a stranded row between headline and photo. */
+    .masthead { flex-direction: column; gap: 14px; }
+    /* flex-basis is the HEIGHT once the container is a column, so the
+       desktop `flex: 1 1 480px` would force a 480px-tall text block and
+       open a large hole above the photo. */
+    .masthead-copy { flex: 0 0 auto; min-width: 0; }
+    .logo { order: -1; width: 130px; }
+
+    h1 { font-size: 32px; }
+    .standfirst { font-size: 14px; margin-top: 8px; }
+    .when { gap: 6px 20px; margin-top: 14px; }
+    .logistics { gap: 3px; }
+
+    /* The circle was 335px tall, which pushed the first field to 86% of the
+       viewport — the form opened entirely below the fold. Kept as an accent
+       instead, so the headline, the photo and the first fields share screen. */
+    .body { gap: 20px; margin-top: 22px; }
+    .hero img { max-width: 190px; }
+
+    .row { gap: 6px; }
     .row > label { flex-basis: 100%; text-align: left; }
     .row.top > label { padding-top: 0; }
-    .thanks-top { flex-direction: column-reverse; align-items: flex-start; }
+    form { gap: 13px; }
+
+    /* These are right-aligned against the desktop field column, which does
+       not exist once everything is full width. */
+    .consent, .error { align-self: stretch; max-width: none; }
+    button[type=submit] { max-width: none; }
+    .site { justify-content: flex-start; }
+
+    /* Stacked, with the logo pulled above the card by an explicit order
+       rather than column-reverse — reversing the axis here put the logo
+       below the card, straight onto the bright projection screen, where
+       the dark red half of the wordmark was barely readable. The top of
+       the scrim is its darkest point, so the logo belongs there. */
+    .thanks-top { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .thanks-top .logo { order: -1; width: 124px; }
+    .thanks-card { max-width: none; width: 100%; }
+  }
+
+  @media (max-width: 380px) {
+    h1 { font-size: 28px; }
+    .field { padding: 13px 18px; font-size: 17px; }
   }
 </style>
 </head>
