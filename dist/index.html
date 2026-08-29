@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Local Brief: Seminyak — Registration</title>
+<meta name="description" content="An intimate evening briefing for selected hotel and villa operators. 11 Sept 2026, White Penny Seminyak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #201D1C;
+    --cream: #F4EFE2;
+    --red: #C4262E;
+    --red-deep: #8C1620;
+    --field: #6E1119;
+    --field-hover: #8C1620;
+    --border: #93A9BE;
+    --error: #E8909A;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ink); }
+  body {
+    font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+    color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+  .display { font-family: Anton, 'Arial Narrow', Impact, sans-serif; text-transform: uppercase; }
+  [hidden] { display: none !important; }
+
+  .page { min-height: 100vh; padding: clamp(20px, 3.5vw, 56px); }
+
+  /* Masthead */
+  .masthead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .masthead-copy { flex: 1 1 480px; min-width: 280px; }
+  h1 { font-size: clamp(34px, 5vw, 68px); line-height: 0.92; letter-spacing: -0.5px; margin: 0; }
+  .standfirst { font-size: clamp(14px, 1.35vw, 19px); line-height: 1.1; margin: 10px 0 0; max-width: 720px; text-wrap: pretty; }
+  .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: clamp(16px, 3vw, 34px); margin-top: 18px; }
+  .date { font-size: clamp(28px, 3.4vw, 46px); line-height: 1; }
+  .logistics { display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.3px; color: rgba(244,239,226,0.85); }
+
+  /* Logo lockup */
+  .logo { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+  .logo-mark { position: relative; width: 42px; height: 42px; flex: 0 0 auto; }
+  .logo-mark::before, .logo-mark::after { content: ""; position: absolute; }
+  .logo-mark::before { left: 0; top: 0; width: 21px; height: 42px; background: var(--cream); border-radius: 42px 0 0 42px; }
+  .logo-mark::after { right: 0; bottom: 0; width: 21px; height: 21px; background: #A81D24; border-radius: 0 0 21px 0; }
+  .logo-word { font-size: 26px; font-weight: 600; line-height: 0.95; }
+  .logo-word .disguise { color: var(--red); }
+
+  /* Photo + form */
+  .body { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px); }
+  /* align-items:center matters: the default stretch would pull the img to
+     the container height and defeat aspect-ratio, turning the circle oval. */
+  .hero { flex: 1 1 360px; min-width: 260px; display: flex; justify-content: center; align-items: center; }
+  .hero img {
+    width: 100%; max-width: 520px; height: auto; aspect-ratio: 1 / 1;
+    object-fit: cover; border-radius: 50%; display: block;
+  }
+
+  form { flex: 1 1 460px; min-width: 280px; display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .row.top { align-items: flex-start; }
+  .row > label { flex: 0 1 150px; text-align: right; font-size: 17px; line-height: 1.05; }
+  .row.top > label { padding-top: 10px; }
+  .req { color: var(--red); }
+
+  .field {
+    flex: 1 1 240px; min-width: 0;
+    background: var(--field);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 15px 24px;
+    color: var(--cream);
+    font-family: inherit; font-size: 19px;
+    outline: none;
+  }
+  .field:focus { border-color: var(--cream); }
+  .field::placeholder { color: rgba(244,239,226,0.35); }
+  textarea.field { border-radius: 30px; padding: 18px 24px; line-height: 1.3; resize: vertical; }
+
+  .select-wrap { position: relative; flex: 1 1 240px; min-width: 0; }
+  .select-wrap .field { width: 100%; appearance: none; -webkit-appearance: none; padding-right: 46px; cursor: pointer; }
+  .select-wrap::after {
+    content: "\25BC"; position: absolute; right: 22px; top: 50%;
+    transform: translateY(-55%); pointer-events: none; font-size: 13px; color: var(--cream);
+  }
+  select.field option { background: var(--ink); color: var(--cream); }
+
+  .consent {
+    display: flex; align-items: flex-start; gap: 12px; margin-top: 6px;
+    cursor: pointer; max-width: 640px; align-self: flex-end;
+  }
+  .consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--red); cursor: pointer; }
+  .consent span { font-size: 17px; line-height: 1.25; color: rgba(244,239,226,0.82); }
+
+  .error { align-self: flex-end; max-width: 640px; font-size: 15px; color: var(--error); }
+
+  button[type=submit] {
+    align-self: center; margin-top: 10px; width: 100%; max-width: 470px;
+    background: var(--field); border: 1.5px solid var(--border); border-radius: 999px;
+    padding: 16px 24px; color: var(--cream);
+    font-family: Anton, 'Arial Narrow', Impact, sans-serif;
+    font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: background .18s ease;
+  }
+  button[type=submit]:hover:not(:disabled) { background: var(--field-hover); }
+  button[type=submit]:active:not(:disabled) { transform: translateY(1px); }
+  button[type=submit]:disabled { opacity: .55; cursor: progress; }
+
+  .site { display: flex; justify-content: flex-end; margin-top: clamp(20px, 3vw, 40px); font-size: 15px; letter-spacing: .5px; }
+
+  /* Honeypot: moved off-screen rather than display:none, because some bots
+     deliberately skip fields that are display:none. */
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* Thank-you view */
+  .thanks {
+    position: relative; min-height: calc(100vh - clamp(40px, 7vw, 112px));
+    display: flex; flex-direction: column; align-items: center;
+    overflow: hidden; border-radius: 8px;
+    background-image: url("venue-bg.webp");
+    background-size: cover; background-position: center;
+  }
+  /* Scrim: the venue photo is bright and the cream logo sits on top of it. */
+  .thanks::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(32,29,28,0.62) 0%, rgba(32,29,28,0.22) 42%, rgba(32,29,28,0.68) 100%);
+  }
+  .thanks-top {
+    position: relative; width: 100%; max-width: 1400px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 24px; padding: clamp(18px, 2.5vw, 36px);
+  }
+  .thanks-card {
+    flex: 1 1 auto; max-width: 620px; background: var(--cream); border-radius: 6px;
+    padding: clamp(26px, 3vw, 48px) clamp(20px, 3vw, 40px); text-align: center;
+  }
+  .thanks-card .head { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.05; color: var(--red-deep); }
+  .thanks-card .sub { font-size: clamp(15px, 1.5vw, 21px); line-height: 1.15; color: var(--red-deep); margin-top: 22px; text-wrap: pretty; }
+  .thanks-foot {
+    position: relative; margin-top: auto; width: 100%; max-width: 1400px;
+    display: flex; justify-content: flex-end; padding: clamp(18px, 2.5vw, 36px);
+  }
+  .thanks-foot span { font-size: 15px; letter-spacing: .5px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+
+  @media (max-width: 700px) {
+    .row > label { flex-basis: 100%; text-align: left; }
+    .row.top > label { padding-top: 0; }
+    .thanks-top { flex-direction: column-reverse; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ FORM VIEW ============ -->
+  <div id="formView">
+    <div class="masthead">
+      <div class="masthead-copy">
+        <h1 class="display">The Local Brief: Seminyak</h1>
+        <p class="standfirst display">An intimate evening briefing for selected hotel and villa operators. Q4 hospitality intelligence, practical discussion and direct industry conversations.</p>
+        <div class="when">
+          <div class="date display">11 Sept 2026</div>
+          <div class="logistics display">
+            <div>Time: 5:30 PM &ndash; 9:00 PM</div>
+            <div>Venue: White Penny Seminyak</div>
+          </div>
+        </div>
+      </div>
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-word">
+          <div>Strategist</div>
+          <div>in <span class="disguise">Disguise.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="hero">
+        <img src="venue-hero.webp" width="575" height="575" alt="White Penny Seminyak, the venue" fetchpriority="high">
+      </div>
+
+      <form id="regForm" novalidate>
+        <div class="row">
+          <label class="display" for="fullName">Full Name<span class="req">*</span></label>
+          <input class="field" id="fullName" name="fullName" type="text" autocomplete="name">
+        </div>
+
+        <div class="row">
+          <label class="display" for="jobTitle">Job Title</label>
+          <input class="field" id="jobTitle" name="jobTitle" type="text" autocomplete="organization-title">
+        </div>
+
+        <div class="row">
+          <label class="display" for="whatsapp">WhatsApp Number<span class="req">*</span></label>
+          <input class="field" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="+62" autocomplete="tel">
+        </div>
+
+        <div class="row">
+          <label class="display" for="email">Email<span class="req">*</span></label>
+          <input class="field" id="email" name="email" type="email" autocomplete="email">
+        </div>
+
+        <div class="row">
+          <label class="display" for="company">Property / Company Name<span class="req">*</span></label>
+          <input class="field" id="company" name="company" type="text" autocomplete="organization">
+        </div>
+
+        <div class="row">
+          <label class="display" for="propertyType">Property Type<span class="req">*</span></label>
+          <div class="select-wrap">
+            <select class="field" id="propertyType" name="propertyType">
+              <option value="" disabled selected>Select one</option>
+              <option value="Hotel">Hotel</option>
+              <option value="Villa">Villa</option>
+              <option value="Resort">Resort</option>
+              <option value="Property Management Company">Property Management Company</option>
+              <option value="Hospitality Group">Hospitality Group</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row top">
+          <label class="display" for="headache">What is your biggest operational or commercial headache right now?</label>
+          <textarea class="field" id="headache" name="headache" rows="5"></textarea>
+        </div>
+
+        <!-- Honeypot. Invisible to people; bots fill every field they find. -->
+        <div class="hp" aria-hidden="true">
+          <label for="companyWebsite">Company website</label>
+          <input id="companyWebsite" name="companyWebsite" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="consent">
+          <input name="consent" type="checkbox">
+          <span>I agree that my contact details may be shared with selected event partners for post-event business communication.</span>
+        </label>
+
+        <div class="error display" id="errorMsg" hidden role="alert"></div>
+
+        <button type="submit" id="submitBtn">Submit</button>
+      </form>
+    </div>
+
+    <div class="site display">www.strategistindisguise.com</div>
+  </div>
+
+  <!-- ============ THANK-YOU VIEW ============ -->
+  <div class="thanks" id="thanksView" hidden>
+    <div class="thanks-top">
+      <div class="thanks-card">
+        <div class="head display">Thank you for your submission!</div>
+        <div class="sub display">50 complimentary curated operator seats. Submission does not guarantee attendance. Confirmed guests will receive a separate confirmation.</div>
+      </div>
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-word">
+          <div>Strategist</div>
+          <div>in <span class="disguise">Disguise.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="thanks-foot">
+      <span class="display">www.strategistindisguise.com</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Endpoint lives in config.js, which is not tracked in Git. Copy
+     config.example.js to config.js and paste your Apps Script URL there. -->
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var ENDPOINT = (window.TLB_CONFIG && window.TLB_CONFIG.endpoint) || "";
+
+  // Two invisible bot filters: the honeypot field above, and a floor on how
+  // fast the form can be filled. Neither is trusted on its own -- the Apps
+  // Script re-checks both, since anything here can be bypassed.
+  var MIN_FILL_SECONDS = 3;
+  var COOLDOWN_MS = 30000;   // one submission per browser per 30s
+  var loadedAt = Date.now();
+
+  var form = document.getElementById("regForm");
+  var btn = document.getElementById("submitBtn");
+  var errorBox = document.getElementById("errorMsg");
+  var formView = document.getElementById("formView");
+  var thanksView = document.getElementById("thanksView");
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+  }
+  function val(name) {
+    var el = form.elements[name];
+    return el ? String(el.value || "").trim() : "";
+  }
+  function cooldownLeft() {
+    try {
+      var last = parseInt(localStorage.getItem("tlb_last_submit") || "0", 10);
+      if (!last) return 0;
+      return Math.max(0, COOLDOWN_MS - (Date.now() - last));
+    } catch (e) { return 0; }   // private mode / storage blocked
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorBox.hidden = true;
+
+    // Fail loudly if config.js was never uploaded. Without this the form
+    // would POST to the page itself and report a vague network error,
+    // which is a miserable thing to debug on a live site.
+    if (!ENDPOINT || ENDPOINT.indexOf("PASTE_") !== -1) {
+      console.error("config.js is missing or still has the placeholder URL.");
+      return showError("This form is not configured yet. Please contact the organiser.");
+    }
+
+    var missing = [];
+    if (!val("fullName")) { missing.push("Full Name"); }
+    if (!val("whatsapp")) { missing.push("WhatsApp Number"); }
+    if (!val("email")) { missing.push("Email"); }
+    if (!val("company")) { missing.push("Property / Company Name"); }
+    if (!val("propertyType")) { missing.push("Property Type"); }
+    if (missing.length) { return showError("Please complete: " + missing.join(", ")); }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) {
+      return showError("Please enter a valid email address.");
+    }
+    if (val("whatsapp").replace(/\D/g, "").length < 8) {
+      return showError("Please enter a valid WhatsApp number.");
+    }
+
+    var wait = cooldownLeft();
+    if (wait > 0) {
+      return showError("You just submitted. Please wait " + Math.ceil(wait / 1000) + " seconds.");
+    }
+
+    var payload = {
+      fullName: val("fullName"),
+      jobTitle: val("jobTitle"),
+      whatsapp: val("whatsapp"),
+      email: val("email"),
+      company: val("company"),
+      propertyType: val("propertyType"),
+      headache: val("headache"),
+      consent: form.elements.consent.checked ? "Yes" : "No",
+      companyWebsite: val("companyWebsite"),                   // honeypot
+      elapsed: Math.round((Date.now() - loadedAt) / 1000),     // time-to-submit
+      minElapsed: MIN_FILL_SECONDS,
+      page: location.href
+    };
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    // text/plain keeps this a CORS "simple request", so the browser skips the
+    // preflight that Apps Script cannot answer. The script reads the raw body
+    // from e.postData.contents and parses it as JSON.
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) {
+          // Flagged so the catch below can tell a message written for the
+          // visitor apart from a raw browser error like "Failed to fetch".
+          var rejected = new Error((res && res.error) || "Submission failed.");
+          rejected.fromServer = true;
+          throw rejected;
+        }
+        try { localStorage.setItem("tlb_last_submit", String(Date.now())); } catch (e) {}
+        formView.hidden = true;
+        thanksView.hidden = false;
+        window.scrollTo(0, 0);
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = "Submit";
+        showError(err && err.fromServer
+          ? err.message
+          : "Could not reach the server. Please check your connection and try again.");
+      });
+  });
+})();
+</script>
+</body>
+</html>

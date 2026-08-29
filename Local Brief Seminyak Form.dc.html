@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="./image-slot.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #201D1C; }
+  * { box-sizing: border-box; }
+  input::placeholder, textarea::placeholder { color: rgba(244,239,226,0.35); }
+  a { color: #F4EFE2; text-decoration: none; }
+  a:hover { color: #C4262E; }
+  select option { background: #201D1C; color: #F4EFE2; }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #201D1C; padding: clamp(20px, 3.5vw, 56px); font-family: 'Barlow Condensed', sans-serif; color: #F4EFE2;">
+
+  <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px;">
+      <div style="flex: 1 1 480px; min-width: 280px;">
+        <h1 style="font-family: Anton, sans-serif; font-size: clamp(34px, 5vw, 68px); line-height: 0.92; letter-spacing: -0.5px; text-transform: uppercase; margin: 0; color: #F4EFE2;">The Local Brief: Seminyak</h1>
+        <p style="font-family: Anton, sans-serif; font-size: clamp(14px, 1.35vw, 19px); line-height: 1.1; text-transform: uppercase; margin: 10px 0 0; max-width: 720px; color: #F4EFE2; text-wrap: pretty;">An intimate evening briefing for selected hotel and villa operators. Q4 hospitality intelligence, practical discussion and direct industry conversations.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: clamp(16px, 3vw, 34px); margin-top: 18px;">
+          <div style="font-family: Anton, sans-serif; font-size: clamp(28px, 3.4vw, 46px); line-height: 1; text-transform: uppercase; color: #F4EFE2;">11 Sept 2026</div>
+          <div style="display: flex; flex-direction: column; gap: 6px; font-family: Anton, sans-serif; font-size: 13px; letter-spacing: 0.3px; text-transform: uppercase; color: rgba(244,239,226,0.85);">
+            <div>Time: 5:30 PM – 9:00 PM</div>
+            <div>Venue: White Penny Seminyak</div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto;">
+        <div style="position: relative; width: 42px; height: 42px; flex: 0 0 auto;">
+          <div style="position: absolute; left: 0; top: 0; width: 21px; height: 42px; background: #F4EFE2; border-radius: 42px 0 0 42px;"></div>
+          <div style="position: absolute; right: 0; bottom: 0; width: 21px; height: 21px; background: #A81D24; border-radius: 0 0 21px 0;"></div>
+        </div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 600; line-height: 0.95;">
+          <div style="color: #F4EFE2;">Strategist</div>
+          <div><span style="color: #F4EFE2;">in </span><span style="color: #C4262E;">Disguise.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px);">
+      <div style="flex: 1 1 360px; min-width: 260px; display: flex; justify-content: center;">
+        <image-slot id="seminyak-hero" shape="circle" placeholder="Drop the venue photo" style="width: 100%; max-width: 520px; aspect-ratio: 1 / 1; height: auto;"></image-slot>
+      </div>
+
+      <form ref="{{ formRef }}" onSubmit="{{ onSubmit }}" style="flex: 1 1 460px; min-width: 280px; display: flex; flex-direction: column; gap: 16px;">
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+          <label for="fullName" style="flex: 0 1 150px; text-align: right; font-family: Anton, sans-serif; font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #F4EFE2;">Full Name<span style="color: #C4262E;">*</span></label>
+          <input id="fullName" name="fullName" type="text" autoComplete="name" style="flex: 1 1 240px; min-width: 0; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 999px; padding: 15px 24px; color: #F4EFE2; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; outline: none;" style-focus="border-color: #F4EFE2;" />
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+          <label for="jobTitle" style="flex: 0 1 150px; text-align: right; font-family: Anton, sans-serif; font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #F4EFE2;">Job Title</label>
+          <input id="jobTitle" name="jobTitle" type="text" style="flex: 1 1 240px; min-width: 0; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 999px; padding: 15px 24px; color: #F4EFE2; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; outline: none;" style-focus="border-color: #F4EFE2;" />
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+          <label for="whatsapp" style="flex: 0 1 150px; text-align: right; font-family: Anton, sans-serif; font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #F4EFE2;">WhatsApp Number<span style="color: #C4262E;">*</span></label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" placeholder="+62" style="flex: 1 1 240px; min-width: 0; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 999px; padding: 15px 24px; color: #F4EFE2; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; outline: none;" style-focus="border-color: #F4EFE2;" />
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+          <label for="email" style="flex: 0 1 150px; text-align: right; font-family: Anton, sans-serif; font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #F4EFE2;">Email<span style="color: #C4262E;">*</span></label>
+          <input id="email" name="email" type="email" autoComplete="email" style="flex: 1 1 240px; min-width: 0; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 999px; padding: 15px 24px; color: #F4EFE2; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; outline: none;" style-focus="border-color: #F4EFE2;" />
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+          <label for="company" style="flex: 0 1 150px; text-align: right; font-family: Anton, sans-serif; font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #F4EFE2;">Property / Company Name<span style="color: #C4262E;">*</span></label>
+          <input id="company" name="company" type="text" style="flex: 1 1 240px; min-width: 0; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 999px; padding: 15px 24px; color: #F4EFE2; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; outline: none;" style-focus="border-color: #F4EFE2;" />
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+          <label for="propertyType" style="flex: 0 1 150px; text-align: right; font-family: Anton, sans-serif; font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #F4EFE2;">Property Type<span style="color: #C4262E;">*</span></label>
+          <div style="position: relative; flex: 1 1 240px; min-width: 0;">
+            <select id="propertyType" name="propertyType" defaultValue="" style="width: 100%; appearance: none; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 999px; padding: 15px 46px 15px 24px; color: #F4EFE2; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; outline: none; cursor: pointer;" style-focus="border-color: #F4EFE2;">
+              <option value="" disabled="">Select one</option>
+              <option value="Hotel">Hotel</option>
+              <option value="Villa">Villa</option>
+              <option value="Resort">Resort</option>
+              <option value="Property Management Company">Property Management Company</option>
+              <option value="Hospitality Group">Hospitality Group</option>
+              <option value="Other">Other</option>
+            </select>
+            <div style="position: absolute; right: 22px; top: 50%; transform: translateY(-55%); pointer-events: none; color: #F4EFE2; font-size: 13px;">▼</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 18px;">
+          <label for="headache" style="flex: 0 1 150px; text-align: right; font-family: Anton, sans-serif; font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #F4EFE2; padding-top: 10px;">What is your biggest operational or commercial headache right now?</label>
+          <textarea id="headache" name="headache" rows="5" style="flex: 1 1 240px; min-width: 0; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 30px; padding: 18px 24px; color: #F4EFE2; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; line-height: 1.3; outline: none; resize: vertical;" style-focus="border-color: #F4EFE2;"></textarea>
+        </div>
+
+        <label style="display: flex; align-items: flex-start; gap: 12px; margin-top: 6px; cursor: pointer; max-width: 640px; align-self: flex-end;">
+          <input name="consent" type="checkbox" style="flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #C4262E; cursor: pointer;" />
+          <span style="font-size: 17px; line-height: 1.25; color: rgba(244,239,226,0.82);">I agree that my contact details may be shared with selected event partners for post-event business communication.</span>
+        </label>
+
+        <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div style="align-self: flex-end; max-width: 640px; font-family: Anton, sans-serif; font-size: 15px; text-transform: uppercase; color: #E8909A;">{{ errorMessage }}</div>
+        </sc-if>
+
+        <button type="submit" style="align-self: center; margin-top: 10px; width: 100%; max-width: 470px; background: #6E1119; border: 1.5px solid #93A9BE; border-radius: 999px; padding: 16px 24px; color: #F4EFE2; font-family: Anton, sans-serif; font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background 0.18s ease;" style-hover="background: #8C1620;" style-active="transform: translateY(1px);">Submit</button>
+      </form>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; margin-top: clamp(20px, 3vw, 40px); font-family: Anton, sans-serif; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; color: #F4EFE2;">www.strategistindisguise.com</div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ showThanks }}" hint-placeholder-val="{{ false }}">
+  <div style="position: relative; min-height: calc(100vh - clamp(40px, 7vw, 112px)); display: flex; flex-direction: column; align-items: center; overflow: hidden; border-radius: 8px;">
+    <div style="position: absolute; inset: 0;">
+      <image-slot id="seminyak-thanks-bg" shape="rect" placeholder="Drop the venue photo"></image-slot>
+    </div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(32,29,28,0.62) 0%, rgba(32,29,28,0.22) 42%, rgba(32,29,28,0.68) 100%);"></div>
+    <div style="position: relative; width: 100%; max-width: 1400px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: clamp(18px, 2.5vw, 36px); pointer-events: none;">
+      <div style="flex: 1 1 auto; max-width: 620px; background: #F4EFE2; border-radius: 6px; padding: clamp(26px, 3vw, 48px) clamp(20px, 3vw, 40px); text-align: center;">
+        <div style="font-family: Anton, sans-serif; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.05; text-transform: uppercase; color: #8C1620;">Thank you for your submission!</div>
+        <div style="font-family: Anton, sans-serif; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.15; text-transform: uppercase; color: #8C1620; margin-top: 22px; text-wrap: pretty;">50 complimentary curated operator seats. Submission does not guarantee attendance. Confirmed guests will receive a separate confirmation.</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto;">
+        <div style="position: relative; width: 40px; height: 40px; flex: 0 0 auto;">
+          <div style="position: absolute; left: 0; top: 0; width: 20px; height: 40px; background: #F4EFE2; border-radius: 40px 0 0 40px;"></div>
+          <div style="position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; background: #A81D24; border-radius: 0 0 20px 0;"></div>
+        </div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600; line-height: 0.95;">
+          <div style="color: #F4EFE2;">Strategist</div>
+          <div><span style="color: #F4EFE2;">in </span><span style="color: #C4262E;">Disguise.</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="position: relative; margin-top: auto; width: 100%; max-width: 1400px; display: flex; justify-content: flex-end; padding: clamp(18px, 2.5vw, 36px);">
+      <div style="font-family: Anton, sans-serif; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; color: #F4EFE2; text-shadow: 0 1px 6px rgba(0,0,0,0.5);">www.strategistindisguise.com</div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;consentRequired&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;requireHeadache&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+class Component extends DCLogic {
+  state = { submitted: false, error: "" };
+
+  handleSubmit = (e) => {
+    e.preventDefault();
+    const form = this.formEl;
+    if (!form) return;
+    const data = new FormData(form);
+    const val = (k) => String(data.get(k) || "").trim();
+    const missing = [];
+    if (!val("fullName")) missing.push("Full Name");
+    if (!val("whatsapp")) missing.push("WhatsApp Number");
+    if (!val("email")) missing.push("Email");
+    if (!val("company")) missing.push("Property / Company Name");
+    if (!val("propertyType")) missing.push("Property Type");
+    if (this.props.requireHeadache && !val("headache")) missing.push("Your biggest headache");
+    if (missing.length) {
+      this.setState({ error: "Please complete: " + missing.join(", ") });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) {
+      this.setState({ error: "Please enter a valid email address." });
+      return;
+    }
+    if (this.props.consentRequired && !data.get("consent")) {
+      this.setState({ error: "Please tick the consent box to continue." });
+      return;
+    }
+    this.setState({ error: "", submitted: true });
+    try { window.scrollTo(0, 0); } catch (err) {}
+  };
+
+  renderVals() {
+    return {
+      formRef: (el) => { this.formEl = el; },
+      onSubmit: this.handleSubmit,
+      showForm: !this.state.submitted,
+      showThanks: this.state.submitted,
+      hasError: !!this.state.error,
+      errorMessage: this.state.error
+    };
+  }
+}
+</script>
+</body>
+</html>

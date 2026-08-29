@@ -1,0 +1,8 @@
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Design-tool artefact
+.thumbnail
+
+# Endpoint Apps Script — pintu tulis ke Spreadsheet, jangan masuk repo publik
+dist/config.js
