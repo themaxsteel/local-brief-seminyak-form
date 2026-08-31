@@ -126,6 +126,32 @@ Kalau variabelnya belum diisi, **build-nya sengaja gagal** dengan pesan
 `APPS_SCRIPT_URL is not set`. Ini disengaja: lebih baik deploy-nya berhenti
 daripada situsnya terbit dengan form yang diam-diam tidak bisa mengirim.
 
+### Domain sendiri — `brief.strategistindisguise.com`
+
+Situsnya tetap hidup di URL `.vercel.app`; subdomain ini cuma nama tambahan yang
+menunjuk ke sana.
+
+1. Vercel → project → **Settings → Domains → Add Domain** →
+   `brief.strategistindisguise.com`. Vercel akan menampilkan record yang harus
+   dipasang — **pakai nilai yang ditampilkan di layar itu**, bukan yang dihafal,
+   karena target CNAME Vercel pernah berubah.
+2. Hostinger hPanel → **Domains → strategistindisguise.com → DNS / Nameservers**,
+   tambah satu record:
+
+   | Type  | Name    | Points to             | TTL   |
+   |-------|---------|-----------------------|-------|
+   | CNAME | `brief` | `cname.vercel-dns.com` | 14400 |
+
+3. Tunggu propagasi (biasanya 5–30 menit). Status di halaman Domains Vercel
+   berubah jadi **Valid Configuration** dan sertifikat SSL terbit sendiri.
+
+Karena ini subdomain, tidak ada record lama yang perlu dihapus. **Jangan sentuh
+MX, TXT, SPF, DKIM, DMARC** — itu punya email, bukan web.
+
+Sisi kode tidak ada yang perlu diubah: form mengirim ke URL Apps Script yang
+absolut, dan Apps Script tidak memfilter origin, jadi domain baru langsung jalan
+begitu DNS-nya nyambung.
+
 Beralih ke Hostinger nanti tidak membatalkan apa pun di sini — `vercel.json`,
 `package.json`, dan `scripts/` cukup diabaikan, dan `dist/config.js` dibuat
 manual seperti di Langkah 3.
