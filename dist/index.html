@@ -96,13 +96,6 @@
   }
   select.field option { background: var(--ink); color: var(--cream); }
 
-  .consent {
-    display: flex; align-items: flex-start; gap: 12px; margin-top: 6px;
-    cursor: pointer; max-width: 640px; align-self: flex-end;
-  }
-  .consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--red); cursor: pointer; }
-  .consent span { font-size: 17px; line-height: 1.25; color: rgba(244,239,226,0.82); }
-
   .error { align-self: flex-end; max-width: 640px; font-size: 15px; color: var(--error); }
 
   button[type=submit] {
@@ -185,7 +178,7 @@
 
     /* These are right-aligned against the desktop field column, which does
        not exist once everything is full width. */
-    .consent, .error { align-self: stretch; max-width: none; }
+    .error { align-self: stretch; max-width: none; }
     button[type=submit] { max-width: none; }
     .site { justify-content: flex-start; }
 
@@ -282,11 +275,6 @@
           <label for="companyWebsite">Company website</label>
           <input id="companyWebsite" name="companyWebsite" type="text" tabindex="-1" autocomplete="off">
         </div>
-
-        <label class="consent">
-          <input name="consent" type="checkbox">
-          <span>I agree that my contact details may be shared with selected event partners for post-event business communication.</span>
-        </label>
 
         <div class="error display" id="errorMsg" hidden role="alert"></div>
 
@@ -391,7 +379,6 @@
       company: val("company"),
       propertyType: val("propertyType"),
       headache: val("headache"),
-      consent: form.elements.consent.checked ? "Yes" : "No",
       companyWebsite: val("companyWebsite"),                   // honeypot
       elapsed: Math.round((Date.now() - loadedAt) / 1000),     // time-to-submit
       minElapsed: MIN_FILL_SECONDS,
