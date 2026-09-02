@@ -49,14 +49,6 @@
   /* logo.webp carries its own transparency — the supplied PNG sat on solid
      black, which would have shown as a box against the page and the photo. */
   .logo { flex: 0 0 auto; display: block; width: clamp(148px, 15vw, 208px); height: auto; }
-  /* On the thank-you view the logo sits over the photo. Two stacked shadows:
-     a tight dark halo that lifts the dark-red "in Disguise." off the sky,
-     plus a softer one for depth. drop-shadow follows the alpha outline, so
-     it hugs the glyphs instead of boxing the image. */
-  .logo--on-photo {
-    filter: drop-shadow(0 0 6px rgba(0,0,0,.9)) drop-shadow(0 2px 14px rgba(0,0,0,.65));
-  }
-
   /* Photo + form */
   .body { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px); }
   /* align-items:center matters: the default stretch would pull the img to
@@ -121,32 +113,60 @@
     position: relative;
     min-height: calc(100vh - clamp(40px, 7vw, 112px));
     min-height: calc(100svh - clamp(40px, 7vw, 112px));
-    display: flex; flex-direction: column; align-items: center;
+    display: flex; flex-direction: column;
     overflow: hidden; border-radius: 8px;
     background-image: url("venue-bg.webp");
     background-size: cover; background-position: center;
   }
-  /* Scrim: the venue photo is bright and the cream logo sits on top of it. */
+  /* Scrim: the venue photo is bright and the footer wordmark sits on top of it. */
   .thanks::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(32,29,28,0.62) 0%, rgba(32,29,28,0.22) 42%, rgba(32,29,28,0.68) 100%);
+    background: linear-gradient(180deg, rgba(32,29,28,0.55) 0%, rgba(32,29,28,0.12) 42%, rgba(32,29,28,0.72) 100%);
   }
+  /* Default (mobile / portrait windows): card is a normal block near the top. */
   .thanks-top {
-    position: relative; width: 100%; max-width: 1400px;
-    display: flex; justify-content: space-between; align-items: flex-start;
-    gap: 24px; padding: clamp(18px, 2.5vw, 36px);
+    position: relative; z-index: 1;
+    width: 100%; max-width: 680px; margin: clamp(24px, 8vw, 64px) auto auto;
+    padding: 0 clamp(16px, 4vw, 28px);
   }
   .thanks-card {
-    flex: 1 1 auto; max-width: 620px; background: var(--cream); border-radius: 6px;
-    padding: clamp(26px, 3vw, 48px) clamp(20px, 3vw, 40px); text-align: center;
+    width: 100%; background: var(--cream); border-radius: 6px;
+    padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 34px); text-align: center;
+    box-shadow: 0 14px 44px rgba(0,0,0,0.45);
   }
-  .thanks-card .head { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.05; color: var(--red-deep); }
-  .thanks-card .sub { font-size: clamp(15px, 1.5vw, 21px); line-height: 1.15; color: var(--red-deep); margin-top: 22px; text-wrap: pretty; }
+  .thanks-card .head { font-size: clamp(21px, 4.4vw, 30px); line-height: 1.05; color: var(--red-deep); }
+  .thanks-card .sub { font-size: clamp(14px, 2.4vw, 18px); line-height: 1.18; color: var(--red-deep); margin-top: clamp(12px, 2vw, 20px); text-wrap: pretty; }
+  /* Footer: wordmark + URL on one line, bottom-left. */
   .thanks-foot {
-    position: relative; margin-top: auto; width: 100%; max-width: 1400px;
-    display: flex; justify-content: flex-end; padding: clamp(18px, 2.5vw, 36px);
+    position: relative; margin-top: auto; width: 100%;
+    display: flex; align-items: center; flex-wrap: wrap; gap: clamp(8px, 1.4vw, 18px);
+    padding: clamp(22px, 2.8vw, 40px) clamp(16px, 2.5vw, 36px) clamp(16px, 2.3vw, 32px);
+    background: linear-gradient(to top, rgba(20,18,17,0.82) 0%, rgba(20,18,17,0.4) 55%, rgba(20,18,17,0) 100%);
   }
-  .thanks-foot span { font-size: 15px; letter-spacing: .5px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .thanks-foot .logo {
+    width: clamp(92px, 9vw, 128px);
+    filter: drop-shadow(0 0 6px rgba(0,0,0,.9)) drop-shadow(0 2px 14px rgba(0,0,0,.6));
+  }
+  .thanks-foot span { font-size: clamp(13px, 1.3vw, 15px); letter-spacing: .5px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+
+  /* Landscape desktop: drop the card onto the projector screen in the photo.
+     Only when the viewport is wide AND landscape — that is when `cover` crops
+     the portrait photo to full-bleed width, fixing the screen's horizontal
+     centre while background-position-y sets the vertical crop. */
+  @media (min-width: 860px) and (min-aspect-ratio: 12/10) {
+    .thanks { background-position: 44% 38%; }
+    .thanks-top {
+      position: absolute; left: 44.5%; top: 49%; transform: translate(-50%, -50%);
+      width: min(38.5%, 800px); max-width: none; margin: 0; padding: 0;
+    }
+    .thanks-card {
+      border-radius: 4px; padding: clamp(16px, 1.9vw, 32px);
+      box-shadow: 0 14px 44px rgba(0,0,0,0.5);
+    }
+    .thanks-card .head { font-size: clamp(16px, 1.55vw, 30px); }
+    .thanks-card .sub { font-size: clamp(11px, 0.98vw, 17px); margin-top: clamp(8px, 1vw, 16px); }
+    .thanks-foot { flex-wrap: nowrap; }
+  }
 
   @media (max-width: 700px) {
     .page { padding: 18px 16px 34px; }
@@ -182,14 +202,7 @@
     button[type=submit] { max-width: none; }
     .site { justify-content: flex-start; }
 
-    /* Stacked, with the logo pulled above the card by an explicit order
-       rather than column-reverse — reversing the axis here put the logo
-       below the card, straight onto the bright projection screen, where
-       the dark red half of the wordmark was barely readable. The top of
-       the scrim is its darkest point, so the logo belongs there. */
-    .thanks-top { flex-direction: column; align-items: flex-start; gap: 18px; }
-    .thanks-top .logo { order: -1; width: 124px; }
-    .thanks-card { max-width: none; width: 100%; }
+    .thanks-foot .logo { width: clamp(92px, 26vw, 116px); }
   }
 
   @media (max-width: 380px) {
@@ -292,9 +305,9 @@
         <div class="head display">Thank you for your submission!</div>
         <div class="sub display">50 complimentary curated operator seats. Submission does not guarantee attendance. Confirmed guests will receive a separate confirmation.</div>
       </div>
-      <img class="logo logo--on-photo" src="logo.webp" width="700" height="351" alt="Strategist in Disguise">
     </div>
     <div class="thanks-foot">
+      <img class="logo" src="logo.webp" width="700" height="351" alt="Strategist in Disguise">
       <span class="display">www.strategistindisguise.com</span>
     </div>
   </div>
