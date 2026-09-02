@@ -123,11 +123,12 @@
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(32,29,28,0.55) 0%, rgba(32,29,28,0.12) 42%, rgba(32,29,28,0.72) 100%);
   }
-  /* Default (mobile / portrait windows): card is a normal block near the top. */
+  /* Default (mobile / portrait windows): card is a normal block, centred in
+     the space above the footer (both use margin-top:auto to split the gap). */
   .thanks-top {
     position: relative; z-index: 1;
-    width: 100%; max-width: 680px; margin: clamp(24px, 8vw, 64px) auto auto;
-    padding: 0 clamp(16px, 4vw, 28px);
+    width: 100%; max-width: 680px; margin: auto auto 0;
+    padding: clamp(24px, 6vw, 40px) clamp(16px, 4vw, 28px);
   }
   .thanks-card {
     width: 100%; background: var(--cream); border-radius: 6px;
