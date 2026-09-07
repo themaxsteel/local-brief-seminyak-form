@@ -108,69 +108,92 @@
      deliberately skip fields that are display:none. */
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-  /* Thank-you view */
+  /* Thank-you view. The supplied artwork has the headline, the seat notice
+     and the URL printed on the projector screen, so the page does nothing but
+     present the picture full-bleed — no card, no footer.
+
+     The img is taken out of flow on purpose: left in flow, its intrinsic
+     1414px height would set the container's height and put the page straight
+     back on a scrollbar. object-fit:cover then crops towards the centre, and
+     the wording sits inside x 39-65% / y 35-52% of the frame, so it survives
+     any viewport between roughly 0.42 and 4.5 in aspect ratio — every phone,
+     laptop and ultrawide in practice. */
   .thanks {
     position: relative;
     min-height: calc(100vh - clamp(40px, 7vw, 112px));
     min-height: calc(100svh - clamp(40px, 7vw, 112px));
-    display: flex; flex-direction: column;
-    overflow: hidden; border-radius: 8px;
-    background-image: url("venue-bg.webp");
-    background-size: cover; background-position: center;
+    overflow: hidden; border-radius: 8px; background: var(--ink);
   }
-  /* Scrim: the venue photo is bright and the footer wordmark sits on top of it. */
-  .thanks::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(32,29,28,0.55) 0%, rgba(32,29,28,0.12) 42%, rgba(32,29,28,0.72) 100%);
+  .thanks img {
+    position: absolute; inset: 0; display: block;
+    width: 100%; height: 100%; object-fit: cover;
+    /* 52%, not 50%: the printed wording is centred on 51.9% of the frame, so
+       biasing the crop there buys a couple of percent of margin on a narrow
+       phone, where the left and right of the picture is what gets cut. */
+    object-position: 52% 50%;
   }
-  /* Default (mobile / portrait windows): card is a normal block, centred in
-     the space above the footer (both use margin-top:auto to split the gap). */
-  .thanks-top {
-    position: relative; z-index: 1;
-    width: 100%; max-width: 680px; margin: auto auto 0;
-    padding: clamp(24px, 6vw, 40px) clamp(16px, 4vw, 28px);
-  }
-  .thanks-card {
-    width: 100%; background: var(--cream); border-radius: 6px;
-    padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 34px); text-align: center;
-    box-shadow: 0 14px 44px rgba(0,0,0,0.45);
-  }
-  .thanks-card .head { font-size: clamp(21px, 4.4vw, 30px); line-height: 1.05; color: var(--red-deep); }
-  .thanks-card .sub { font-size: clamp(14px, 2.4vw, 18px); line-height: 1.18; color: var(--red-deep); margin-top: clamp(12px, 2vw, 20px); text-wrap: pretty; }
-  /* Footer: wordmark + URL on one line, bottom-left. */
-  .thanks-foot {
-    position: relative; margin-top: auto; width: 100%;
-    display: flex; align-items: center; flex-wrap: wrap; gap: clamp(8px, 1.4vw, 18px);
-    padding: clamp(22px, 2.8vw, 40px) clamp(16px, 2.5vw, 36px) clamp(16px, 2.3vw, 32px);
-    background: linear-gradient(to top, rgba(20,18,17,0.82) 0%, rgba(20,18,17,0.4) 55%, rgba(20,18,17,0) 100%);
-  }
-  .thanks-foot .logo {
-    width: clamp(92px, 9vw, 128px);
-    filter: drop-shadow(0 0 6px rgba(0,0,0,.9)) drop-shadow(0 2px 14px rgba(0,0,0,.6));
-  }
-  .thanks-foot span { font-size: clamp(13px, 1.3vw, 15px); letter-spacing: .5px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  /* ---- Desktop / laptop: the form has to fit one screen, no vertical
+     scroll. The vertical rhythm is driven by vh, so the whole column shrinks
+     with the viewport height instead of running past it. The clamp minimums
+     are the floor: below roughly 600px of viewport height the page scrolls
+     again, which is the intended fallback rather than clipping Submit. */
+  @media (min-width: 1024px) {
+    /* A definite height, not just a minimum: the children below can only
+       flex against a height that is already known. */
+    .page {
+      height: 100vh; height: 100svh;
+      display: flex; flex-direction: column;
+      padding: clamp(14px, 2.4vh, 40px) clamp(24px, 3vw, 56px);
+    }
+    #formView { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 
-  /* Landscape desktop: drop the card onto the projector screen in the photo.
-     Only when the viewport is wide AND landscape — that is when `cover` crops
-     the portrait photo to full-bleed width, fixing the screen's horizontal
-     centre while background-position-y sets the vertical crop. */
-  @media (min-width: 860px) and (min-aspect-ratio: 12/10) {
-    .thanks { background-position: 44% 38%; }
-    .thanks-top {
-      position: absolute; left: 44.5%; top: 49%; transform: translate(-50%, -50%);
-      width: min(38.5%, 800px); max-width: none; margin: 0; padding: 0;
+    h1 { font-size: clamp(30px, 4.9vh, 62px); }
+    .standfirst { font-size: clamp(13px, 1.85vh, 19px); margin-top: clamp(4px, 0.9vh, 12px); }
+    .when { margin-top: clamp(6px, 1.5vh, 20px); }
+    .date { font-size: clamp(24px, 4vh, 46px); }
+    .logistics { gap: clamp(3px, 0.7vh, 8px); font-size: clamp(13px, 1.7vh, 18px); }
+    .logo { width: clamp(120px, 17vh, 208px); }
+
+    .body { flex: 1 1 auto; min-height: 0; margin-top: clamp(12px, 2.4vh, 48px); }
+    /* Cap the circle by height as well as width: a short screen shrinks the
+       photo instead of pushing the form column past the fold. */
+    .hero img { width: min(100%, 520px, 58vh); max-width: none; }
+
+    /* max-height, not align-self:stretch — .body wraps, so a stretched item
+       just grows the flex line instead of being capped by it. Bounding the
+       form makes the textarea below give up its slack (an error message
+       appearing is what usually needs that room). */
+    form { max-height: 100%; min-height: 0; justify-content: center; gap: clamp(7px, 1.35vh, 16px); }
+    .row > label { font-size: clamp(14px, 1.75vh, 17px); }
+    .field { padding: clamp(8px, 1.15vh, 15px) 24px; font-size: clamp(15px, 1.95vh, 19px); }
+    /* Height, not rows: the box has to give ground on a short screen too.
+       resize is off here because dragging it taller would reintroduce the
+       scrollbar this whole block exists to remove. */
+    textarea.field {
+      padding: clamp(9px, 1.3vh, 18px) 24px;
+      flex: 1 1 auto; min-height: 64px; max-height: 150px; height: auto; resize: none;
     }
-    .thanks-card {
-      border-radius: 4px; padding: clamp(16px, 1.9vw, 32px);
-      box-shadow: 0 14px 44px rgba(0,0,0,0.5);
+    button[type=submit] {
+      margin-top: clamp(2px, 0.6vh, 10px);
+      padding: clamp(10px, 1.4vh, 16px) 24px;
+      font-size: clamp(16px, 2vh, 20px);
     }
-    .thanks-card .head { font-size: clamp(16px, 1.55vw, 30px); }
-    .thanks-card .sub { font-size: clamp(11px, 0.98vw, 17px); margin-top: clamp(8px, 1vw, 16px); }
-    .thanks-foot { flex-wrap: nowrap; }
+    .site { margin-top: clamp(8px, 1.4vh, 28px); }
+
+    /* The thank-you view is the page's other child: let it take the space
+       .page has left rather than its own 100svh calc, which was written
+       against the old padding and now overshoots by a few pixels. */
+    .thanks { flex: 1 1 auto; min-height: 0; }
   }
 
   @media (max-width: 700px) {
     .page { padding: 18px 16px 34px; }
+
+    /* The shared calc() above subtracts clamp(40px, 7vw, 112px), which is
+       twice the fluid padding .page uses everywhere else. Here the padding is
+       a fixed 18px + 34px, so that estimate overshoots and left the
+       thank-you view 12px taller than the screen. */
+    .thanks { min-height: calc(100vh - 52px); min-height: calc(100svh - 52px); }
 
     /* Stack the masthead and lift the logo above the headline. Left to wrap
        on its own it landed in a stranded row between headline and photo. */
@@ -203,9 +226,6 @@
     button[type=submit] { max-width: none; }
     .site { justify-content: flex-start; }
 
-    /* Drop the wordmark here — just the URL, centred. */
-    .thanks-foot { justify-content: center; }
-    .thanks-foot .logo { display: none; }
   }
 
   @media (max-width: 380px) {
@@ -237,7 +257,7 @@
 
     <div class="body">
       <div class="hero">
-        <img src="venue-hero.webp" width="900" height="900" alt="The venue on the evening of the briefing" fetchpriority="high">
+        <img src="venue-hero.webp" width="648" height="648" alt="The venue on the evening of the briefing" fetchpriority="high">
       </div>
 
       <form id="regForm" novalidate>
@@ -303,16 +323,12 @@
 
   <!-- ============ THANK-YOU VIEW ============ -->
   <div class="thanks" id="thanksView" hidden>
-    <div class="thanks-top">
-      <div class="thanks-card">
-        <div class="head display">Thank you for your submission!</div>
-        <div class="sub display">50 complimentary curated operator seats. Submission does not guarantee attendance. Confirmed guests will receive a separate confirmation.</div>
-      </div>
-    </div>
-    <div class="thanks-foot">
-      <img class="logo" src="logo.webp" width="700" height="351" alt="Strategist in Disguise">
-      <span class="display">www.strategistindisguise.com</span>
-    </div>
+    <!-- Eager, but at low priority: the picture is 400KB and nobody sees it
+         until the form is submitted, so it must not compete with the hero for
+         bandwidth on first paint. Loading it up front rather than lazily is
+         deliberate, so the thank-you screen appears instantly on submit. -->
+    <img src="thanks-bg.webp" width="2000" height="1414" fetchpriority="low" decoding="async"
+         alt="Thank you for your submission. 50 complimentary curated operator seats. Submission does not guarantee attendance. Confirmed guests will receive a separate confirmation. www.strategistindisguise.com">
   </div>
 
 </div>
